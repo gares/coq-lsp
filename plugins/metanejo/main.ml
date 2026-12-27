@@ -143,7 +143,7 @@ let name_to_string = function
   | Names.Name id -> Some (Names.Id.to_string id)
 
 (* Better Rocq analysis, for example extract the list of notations *)
-let analyze (CAst.{ loc = _; v } : Vernacexpr.vernac_control) : _ option =
+let analyze (CAst.{ v; _ } : Vernacexpr.vernac_control) : _ option =
   let open Vernacexpr in
   let { control = _; attrs = _; expr } = v in
   match expr with

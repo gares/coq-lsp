@@ -18,7 +18,7 @@ let drange = Loc.initial ToplevelInput
 let m range msg = CI.make range (Format.asprintf "ekind: %s" msg)
 
 let rec ltac2_expr_ci (e : Ltac2_plugin.Tac2expr.raw_tacexpr) : CI.t list =
-  let { CAst.v; loc = range } = e in
+  let { CAst.v; loc = range; _ } = e in
   let range = Option.default drange range in
   match v with
   | CTacAtm _ -> [m range "atm"]

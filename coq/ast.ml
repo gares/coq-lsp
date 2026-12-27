@@ -66,6 +66,7 @@ module Require = struct
           ; attrs
           }
       ; loc
+      ; _
       } -> Some { from; export; mods; loc; attrs; control }
     | _ -> None
 end
@@ -317,7 +318,7 @@ let fixup_range ~loc id =
   | None -> CAst.make ?loc id.v
   | Some _ -> id
 
-let make_info ~st:_ ~lines CAst.{ loc; v } : Lang.Ast.Info.t list option =
+let make_info ~st:_ ~lines CAst.{ loc; v; _ } : Lang.Ast.Info.t list option =
   let open Vernacexpr in
   match loc with
   | None -> None

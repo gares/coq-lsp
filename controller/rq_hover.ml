@@ -439,7 +439,7 @@ module Color_info : HoverProvider = struct
   module CIA = Serlib.Analysis_semtokens
 
   let build_ci (ast : Vernacexpr.vernac_control) =
-    let CAst.{ loc = _; v } = ast in
+    let CAst.{ v; _ } = ast in
     match v.expr with
     | VernacSynterp (VernacExtend (ename, args)) ->
       let i1 = Format.asprintf "plugin ast: %s" ename.ext_plugin in

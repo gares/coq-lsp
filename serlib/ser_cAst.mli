@@ -19,6 +19,7 @@
 type 'a t = 'a CAst.t = private {
   v   : 'a;
   loc : Loc.t option;
+  path : CAst.Path.t option;
 } [@@deriving sexp,yojson,hash,compare]
 
 val omit_att : bool ref
